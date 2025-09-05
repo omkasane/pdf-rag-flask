@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PDF RAG with Gemini</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #e0f7fa, #f1f8e9);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .app-container {
+      width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      animation: fadeIn 0.6s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Logo */
+    .logo {
+      text-align: center;
+      font-size: 22px;
+      font-weight: bold;
+      margin-bottom: 10px;
+      color: #1abc9c;
+    }
+
+    /* Upload box */
+    .upload-box {
+      border: 2px dashed #ccc;
+      border-radius: 12px;
+      padding: 30px 20px;
+      text-align: center;
+      color: #666;
+      transition: 0.3s;
+    }
+
+    .upload-box:hover {
+      border-color: #1abc9c;
+      background: #f9fdfa;
+      transform: scale(1.02);
+    }
+
+    .upload-box img {
+      width: 50px;
+      margin-bottom: 10px;
+      opacity: 0.8;
+    }
+
+    .upload-box p {
+      margin: 5px 0;
+    }
+
+    /* Custom file input */
+    .file-input {
+      display: none;
+    }
+
+    .custom-file-label {
+      display: inline-block;
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #1abc9c;
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      margin-top: 10px;
+      transition: background 0.3s;
+    }
+
+    .custom-file-label:hover {
+      background: #16a085;
+    }
+
+    /* Chat box */
+    .chat-box {
+      max-height: 250px;
+      overflow-y: auto;
+      padding-right: 5px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .message {
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      max-width: 75%;
+      word-wrap: break-word;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+    }
+
+    .user {
+      background: #eaeaea;
+      align-self: flex-end;
+    }
+
+    .bot {
+      background: #f1f9f6;
+      border: 1px solid #d4ede1;
+      align-self: flex-start;
+    }
+
+    /* Input area */
+    .input-area {
+      display: flex;
+      gap: 10px;
+    }
+
+    .input-area input {
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      outline: none;
+      font-size: 14px;
+      transition: border 0.3s;
+    }
+
+    .input-area input:focus {
+      border-color: #1abc9c;
+    }
+
+    .input-area button {
+      background: #1abc9c;
+      color: white;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: 0.3s;
+    }
+
+    .input-area button:hover {
+      background: #16a085;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Logo -->
+    <div class="logo">PDF ChatBot</div>
+
+    <!-- Upload Section -->
+    <div class="upload-box">
+      <img src="https://img.icons8.com/ios-filled/50/000000/pdf.png" alt="PDF Icon"/>
+      <p><strong>Upload PDF</strong></p>
+      <p style="font-size:12px;">(Accept only PDF. Max size: 10 MB)</p>
+      <form action="/upload" method="post" enctype="multipart/form-data">
+        <label for="pdf_file" class="custom-file-label">Choose File</label>
+        <input type="file" id="pdf_file" name="pdf_file" class="file-input" required>
+        <br><br>
+        <button type="submit">Upload</button>
+      </form>
+    </div>
+  </div>
+</body>
+</html>
